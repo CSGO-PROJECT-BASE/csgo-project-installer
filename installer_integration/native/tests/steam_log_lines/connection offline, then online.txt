@@ -1,0 +1,10 @@
+[2026-12-28 19:54:21] [Logged On, 4, 3] [U:1:0] LogOff()
+[2026-12-28 19:54:21] [Logging Off, 4, 3] [U:1:0] AsyncDisconnect( bDontWaitOnTCPShutdown: false )
+[2026-12-28 19:54:21] [Logged Off, 0, 0] [U:1:0] ConnectionDisconnected('Disconnected By Remote Host') : 'OK' (0.0.0.0, WebSocket)
+[2026-12-28 19:54:21] [Logged Off, 0, 0] [U:1:0] ConnectionDisconnected() not auto reconnecting due to user initiated logoff
+[2026-12-28 19:54:21] [Logged Off, 0, 0] [U:1:0] Sending SteamServersDisconnected_t because we were logged on
+[2026-12-28 20:01:13] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-28 20:01:13] [Logged Off, 4, 0] [U:1:0] LogOn() called; not connected yet, scheduling connection. Schedule init returned 1
+[2026-12-28 20:01:13] [Connected, 4, 11] [U:1:0] Logging on [U:1:0]
+[2026-12-28 20:01:13] [Logging On, 4, 11] [U:1:0] RecvMsgClientLogOnResponse() : [U:1:0] 'OK'
+[2026-12-28 20:01:13] [Logged On, 4, 11] [U:1:0] RecvMsgClientLogOnResponse() : processing complete

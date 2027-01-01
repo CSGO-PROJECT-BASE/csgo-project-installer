@@ -1,0 +1,55 @@
+# Checks for the installer, built only with -DCS_TESTS=ON.
+get_target_property(cs_engine_sources CsgoProjectInstaller SOURCES)
+list(FILTER cs_engine_sources EXCLUDE REGEX "/(main|ui|app|app_csgo_from_steam|app_other_way|app_steam_removal|app_valve_files)\\.cpp$")
+# The same resources without the installer's own manifest, which asks for
+# administrator rights: checks never need those.
+list(FILTER cs_engine_sources EXCLUDE REGEX "resources\\.rc$")
+file(READ "${CMAKE_CURRENT_BINARY_DIR}/resources.rc" cs_test_resources)
+string(REGEX REPLACE "[^\n]*RT_MANIFEST[^\n]*" "" cs_test_resources "${cs_test_resources}")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/test_resources.rc" "${cs_test_resources}")
+list(APPEND cs_engine_sources "${CMAKE_CURRENT_BINARY_DIR}/test_resources.rc")
+add_executable(steam_game_tests tests/steam_game_tests.cpp)
+if(MSVC)
+    target_compile_options(steam_game_tests PRIVATE /utf-8 /permissive- /EHsc)
+endif()
+add_executable(steam_copy_tests tests/steam_copy_tests.cpp ${cs_engine_sources})
+target_include_directories(steam_copy_tests PRIVATE src)
+target_compile_definitions(steam_copy_tests PRIVATE UNICODE _UNICODE NOMINMAX _CRT_SECURE_NO_WARNINGS)
+target_link_libraries(steam_copy_tests PRIVATE
+    winhttp ws2_32 bcrypt shell32 ole32 uuid gdiplus shlwapi dwmapi uxtheme comctl32 advapi32 user32 gdi32 version)
+if(MSVC)
+    target_compile_options(steam_copy_tests PRIVATE /utf-8 /permissive- /EHsc)
+endif()
+add_executable(steam_settings_tests tests/steam_settings_tests.cpp ${cs_engine_sources})
+target_include_directories(steam_settings_tests PRIVATE src)
+target_compile_definitions(steam_settings_tests PRIVATE UNICODE _UNICODE NOMINMAX _CRT_SECURE_NO_WARNINGS)
+target_link_libraries(steam_settings_tests PRIVATE
+    winhttp ws2_32 bcrypt shell32 ole32 uuid gdiplus shlwapi dwmapi uxtheme comctl32 advapi32 user32 gdi32 version)
+if(MSVC)
+    target_compile_options(steam_settings_tests PRIVATE /utf-8 /permissive- /EHsc)
+endif()
+add_executable(steam_wait_tests tests/steam_wait_tests.cpp ${cs_engine_sources})
+target_include_directories(steam_wait_tests PRIVATE src)
+target_compile_definitions(steam_wait_tests PRIVATE UNICODE _UNICODE NOMINMAX _CRT_SECURE_NO_WARNINGS)
+target_link_libraries(steam_wait_tests PRIVATE
+    winhttp ws2_32 bcrypt shell32 ole32 uuid gdiplus shlwapi dwmapi uxtheme comctl32 advapi32 user32 gdi32 version)
+if(MSVC)
+    target_compile_options(steam_wait_tests PRIVATE /utf-8 /permissive- /EHsc)
+endif()
+add_executable(steam_check_tests tests/steam_check_tests.cpp)
+if(MSVC)
+    target_compile_options(steam_check_tests PRIVATE /utf-8 /permissive- /EHsc)
+endif()
+# The whole installer without its window. It asks this check for Windows' own
+# folders, never Windows, so the Start menu, desktop and AppData stay as they are.
+get_target_property(cs_all_sources CsgoProjectInstaller SOURCES)
+list(FILTER cs_all_sources EXCLUDE REGEX "/(main|ui)\\.cpp$|resources\\.rc$")
+add_executable(whole_installer_tests tests/whole_installer_tests.cpp ${cs_all_sources} "${CMAKE_CURRENT_BINARY_DIR}/test_resources.rc")
+target_include_directories(whole_installer_tests PRIVATE src)
+target_compile_definitions(whole_installer_tests PRIVATE UNICODE _UNICODE NOMINMAX _CRT_SECURE_NO_WARNINGS
+    SHGetKnownFolderPath=cs_test_known_folder)
+target_link_libraries(whole_installer_tests PRIVATE
+    winhttp ws2_32 bcrypt shell32 ole32 uuid gdiplus shlwapi dwmapi uxtheme comctl32 advapi32 user32 gdi32 version)
+if(MSVC)
+    target_compile_options(whole_installer_tests PRIVATE /utf-8 /permissive- /EHsc)
+endif()

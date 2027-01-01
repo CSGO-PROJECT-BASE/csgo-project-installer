@@ -1,0 +1,28 @@
+[2026-12-21 20:29:40] Start validating appID 4465480 on BuildID 27459479
+[2026-12-21 20:29:40] AppID 4465480 scheduler update : Priority First, not played for 1202934 seconds, update disabled for 0 seconds
+[2026-12-21 20:29:40] AppID 4465480 state changed : Fully Installed,Update Queued,
+[2026-12-21 20:29:40] AppID 4465480 state changed : Fully Installed,Update Queued,Update Running,
+[2026-12-21 20:29:40] AppID 4465480 App update changed : Running Update,
+[2026-12-21 20:29:40] AppID 4465480 App update changed : Running Update,Reconfiguring,
+[2026-12-21 20:29:40] AppID 4465480 App update changed : Running Update,
+[2026-12-21 20:29:40] AppID 4465480 App update changed : Running Update,Verifying Installed,
+[2026-12-21 20:31:53] AppID 4465480 App update changed : Running Update,
+[2026-12-21 20:31:53] AppID 4465480 App update changed : None
+[2026-12-21 20:31:53] AppID 4465480 state changed : Fully Installed,Update Queued,
+[2026-12-21 20:31:53] AppID 4465480 scheduler finished : staying in schedule (result No Error, state 0xc) 
+[2026-12-21 20:31:53] AppID 4465480 state changed : Fully Installed,Update Queued,Update Running,
+[2026-12-21 20:31:53] AppID 4465480 Workshop update changed : Running Update,
+[2026-12-21 20:31:53] AppID 4465480 Workshop update changed : Running Update,Reconfiguring,
+[2026-12-21 20:31:53] AppID 4465480 Workshop update changed : Running Update,
+[2026-12-21 20:31:53] AppID 4465480 Workshop update changed : Running Update,Verifying Installed,
+[2026-12-21 20:32:04] AppID 4465480 Workshop update changed : Running Update,
+[2026-12-21 20:32:04] AppID 4465480 has no changes, 10 active: 730 (7452907927340557913),730 (1463756777762781215),730 (3310385848817563834),730 (5170782672518788712),730 (1082616395332125529),730 (1432300428689476869),730 (4330728186830554490),730 (4984800558851429919),730 (1169835718821337262),730 (7166650457418171978), 10 target: 730 (7452907927340557913),730 (1463756777762781215),730 (3310385848817563834),730 (5170782672518788712),730 (1082616395332125529),730 (1432300428689476869),730 (4330728186830554490),730 (4984800558851429919),730 (1169835718821337262),730 (7166650457418171978),
+[2026-12-21 20:32:04] AppID 4465480 Workshop update changed : Running Update,Staging,
+[2026-12-21 20:32:04] AppID 4465480 Workshop update changed : Running Update,
+[2026-12-21 20:32:04] AppID 4465480 Workshop update changed : Running Update,Committing,
+[2026-12-21 20:32:04] AppID 4465480 starting commit from "D:\Steam\steamapps\workshop/downloads/730" to "D:\Steam\steamapps\workshop/content/730" : 0 updated, 0 moved, 0 deleted files
+[2026-12-21 20:32:04] AppID 4465480 Workshop update changed : Running Update,
+[2026-12-21 20:32:04] AppID 4465480 Workshop update changed : None
+[2026-12-21 20:32:04] AppID 4465480 state changed : Fully Installed,Update Queued,
+[2026-12-21 20:32:04] AppID 4465480 state changed : Fully Installed,
+[2026-12-21 20:32:04] AppID 4465480 scheduler finished : removed from schedule (result No Error, state 0xc) 

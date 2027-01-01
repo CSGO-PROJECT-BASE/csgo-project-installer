@@ -1,0 +1,7 @@
+[2026-05-03 22:45:49] AppID 4465480 update canceled : Priority (Suspended)
+[2026-05-03 22:45:49] AppID 4465480 App update changed : Running Update,Reconfiguring,Stopping,
+[2026-05-03 22:45:49] AppID 4465480 App update changed : Running Update,Stopping,
+[2026-05-03 22:45:49] AppID 4465480 App update changed : None
+[2026-05-03 22:45:49] AppID 4465480 state changed : Update Required,Update Queued, (Suspended)
+[2026-05-03 22:45:49] AppID 4465480 scheduler finished : staying in schedule (result Suspended, state 0xa) 
+[2026-05-03 22:46:00] AppID 4465480 state changed : Update Required,Update Queued,Update Running,
